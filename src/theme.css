@@ -1,0 +1,814 @@
+/* Purpose: Site-wide Day (Light) / Night (Dark) mode styling for all content sections.
+   Strictly excludes Hero (#top / Earthrise), About (AboutReveal), and Footer.
+   Testimonials inner green board (.fd-hwn) stays green in BOTH modes; only its outer backdrop (.soh-panel) changes. */
+
+/* ---------- Circular View Transition wipe (matches Career) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
+/* ---------- Floating Theme Toggle Button ---------- */
+/* light mode: solid black button · dark mode: white button */
+.ct-site-theme-btn {
+  background: #121110;
+  color: #f5f2eb;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+.ct-site-theme-btn:hover {
+  background: rgba(28, 27, 25, 0.96);
+  transform: scale(1.05);
+}
+.ct-site-theme-btn:active {
+  transform: scale(0.95);
+}
+
+html[data-site-theme="dark"] .ct-site-theme-btn {
+  background: #f5f2eb;
+  color: #121110;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 28px -6px rgba(0, 0, 0, 0.65);
+}
+html[data-site-theme="dark"] .ct-site-theme-btn:hover {
+  background: #f5f2eb;
+}
+
+/* ==========================================================================
+   LIGHT (DAY) MODE — Warm Archival Paper (#E9E6DF) with crisp black ink (#121110)
+   ========================================================================== */
+
+html[data-site-theme="light"] {
+  --bm-exit-paper: #e9e6df;
+  --bm-exit-ink: #121110;
+  --bm-exit-mut: #6e6a62;
+  --awards-bg: #e9e6df;
+}
+
+/* ---- Key Facts (Day Mode: #E9E6DF warm paper, black ink) ---- */
+html[data-site-theme="light"] .kf-root {
+  --kf-dark: #121110;
+  --kf-light: #dfdbd2;
+  --kf-cream: #e9e6df;
+  --kf-line: rgba(18, 17, 16, 0.16);
+  color: #121110;
+}
+html[data-site-theme="light"] .kf-bg-grad {
+  background: linear-gradient(0deg, #e9e6df 0%, #dfdbd2 100%) !important;
+}
+html[data-site-theme="light"] .kf-h2,
+html[data-site-theme="light"] .kf-partners-title {
+  color: #121110 !important;
+}
+html[data-site-theme="light"] .kf-card-projects {
+  background-color: #dfdbd2 !important;
+  color: #121110 !important;
+  box-shadow: inset 0 0 0 1px rgba(18, 17, 16, 0.08);
+}
+html[data-site-theme="light"] .kf-card-projects .kf-title,
+html[data-site-theme="light"] .kf-card-projects .kf-small,
+html[data-site-theme="light"] .kf-card-projects .kf-number {
+  color: #121110 !important;
+}
+html[data-site-theme="light"] .kf-card-circle {
+  background-color: #f3f0ea !important;
+}
+html[data-site-theme="light"] .kf-partner-name {
+  color: rgba(18, 17, 16, 0.78) !important;
+}
+html[data-site-theme="light"] .kf-partner-cell {
+  border-color: rgba(18, 17, 16, 0.15) !important;
+}
+html[data-site-theme="light"] .kf-line-bar {
+  background-color: rgba(18, 17, 16, 0.18) !important;
+}
+html[data-site-theme="light"] .kf-plus-svg {
+  color: #121110 !important;
+}
+html[data-site-theme="light"] .kf-dot {
+  background-color: #121110 !important;
+}
+
+/* ---- Ring Gallery / Services (Day Mode: #E9E6DF warm paper, black ink) ---- */
+html[data-site-theme="light"] .rg-scope {
+  --rg-cream: #e9e6df;
+  --rg-light: #dfdbd2;
+  --rg-line: #bfb9ad;
+  --rg-dark: #3c3a36;
+  --rg-text-bg: #e9e6df;
+  --rg-text-ink: #121110;
+}
+html[data-site-theme="light"] .rg-stage {
+  --rg-text-bg: #e9e6df !important;
+  --rg-text-ink: #121110 !important;
+  background: #e9e6df;
+}
+html[data-site-theme="light"] .rg-page {
+  background: #e9e6df !important;
+}
+html[data-site-theme="light"] .rg-mist {
+  background:
+    radial-gradient(60% 70% at 18% 100%, rgba(233, 230, 223, 0.88), transparent 70%),
+    radial-gradient(55% 60% at 82% 100%, rgba(233, 230, 223, 0.82), transparent 72%),
+    linear-gradient(to top, rgba(223, 219, 210, 0.75), transparent 75%);
+}
+html[data-site-theme="light"] .rg-hud {
+  color: #121110;
+}
+
+/* ---- Client Showcase (Day Mode: #E9E6DF warm paper, black ink) ---- */
+html[data-site-theme="light"] .cs-section {
+  background: color-mix(in srgb, #e9e6df calc((1 - var(--cs-p)) * 100%), #ddd8ce);
+}
+html[data-site-theme="light"] .cs-arena::before {
+  background: radial-gradient(120% 90% at 50% 0%, #efece5 0%, #e9e6df 56%, #dfdbd2 100%);
+}
+html[data-site-theme="light"] .cs-title {
+  color: #121110;
+}
+html[data-site-theme="light"] .cs-ch {
+  color: color-mix(in srgb, #0066cc calc(var(--g) * 100%), #121110);
+  text-shadow:
+    0 0 calc(var(--g) * 14px) rgba(10, 132, 255, calc(var(--g) * 0.42)),
+    0 0 calc(var(--g) * 28px) rgba(10, 132, 255, calc(var(--g) * 0.18));
+}
+html[data-site-theme="light"] .cs-sub {
+  color: rgba(18, 17, 16, 0.76);
+}
+html[data-site-theme="light"] .cs-face {
+  background: #1c2029;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.28);
+}
+html[data-site-theme="light"] .cs-hint {
+  color: rgba(18, 17, 16, 0.9);
+  background: rgba(18, 17, 16, 0.06);
+  border-color: rgba(18, 17, 16, 0.16);
+}
+html[data-site-theme="light"] .cs-hint-hand {
+  color: #0066cc;
+}
+
+/* ---- ScrollOverHero / Testimonials Outer Backdrop ONLY (Day Mode) ----
+   The inner green board (.fd-hwn) is intentionally untouched so it stays green in BOTH modes. */
+html[data-site-theme="light"] .soh-base-wrap {
+  background-color: #dfdbd2;
+}
+html[data-site-theme="light"] .soh-panel {
+  background-color: #e9e6df !important;
+}
+
+/* ---- Work In Motion (Day Mode: #E9E6DF warm paper, crisp black ink) ---- */
+html[data-site-theme="light"] .wm-root {
+  --wm-bg: #e9e6df;
+  --wm-ink: #121110;
+  --wm-mid: #535049;
+  --wm-line: rgba(18, 17, 16, 0.16);
+}
+html[data-site-theme="light"] .wm-lines b {
+  border-left-color: rgba(18, 17, 16, 0.07);
+}
+html[data-site-theme="light"] .wm-lines b:after {
+  background: linear-gradient(
+    rgba(18, 17, 16, 0),
+    rgba(18, 17, 16, 0.32),
+    rgba(10, 132, 255, 0.42),
+    rgba(18, 17, 16, 0)
+  );
+}
+html[data-site-theme="light"] .wm-orb-a {
+  background: radial-gradient(circle, rgba(168, 148, 112, 0.18) 0, rgba(168, 148, 112, 0.05) 45%, transparent 70%);
+}
+html[data-site-theme="light"] .wm-orb-b {
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.1) 0, rgba(18, 17, 16, 0.05) 45%, transparent 70%);
+}
+html[data-site-theme="light"] .wm-vignette {
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(215, 210, 199, 0.75) 100%);
+}
+html[data-site-theme="light"] .wm-glow {
+  background: linear-gradient(rgba(18, 17, 16, 0.05), rgba(18, 17, 16, 0));
+}
+
+/* ---- FAQ Chat Accordion (Day Mode: #E9E6DF warm paper, black ink) ---- */
+html[data-site-theme="light"] .faq-root {
+  color: #121110 !important;
+}
+html[data-site-theme="light"] .faq-bg {
+  background: linear-gradient(0deg, #e9e6df 0%, #dfdbd2 100%) !important;
+}
+html[data-site-theme="light"] .faq-title {
+  color: #121110 !important;
+}
+html[data-site-theme="light"] .faq-sep-line {
+  background-color: rgba(18, 17, 16, 0.22) !important;
+}
+html[data-site-theme="light"] .faq-sep-label {
+  color: rgba(18, 17, 16, 0.65) !important;
+}
+html[data-site-theme="light"] .faq-q-btn {
+  background-color: #1a1917 !important;
+  color: #f5f2eb !important;
+}
+html[data-site-theme="light"] .faq-q-btn:hover {
+  background-color: #2b2926 !important;
+}
+html[data-site-theme="light"] .faq-a-box {
+  background-color: #dfd9cd !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 24px -12px rgba(18, 17, 16, 0.18) !important;
+}
+html[data-site-theme="light"] .faq-a-text {
+  color: #121110 !important;
+}
+html[data-site-theme="light"] .faq-a-dot {
+  background-color: rgba(18, 17, 16, 0.58) !important;
+}
+
+/* ---- Contact Spotlight (Day Mode: #E9E6DF warm paper, dark ink) ---- */
+html[data-site-theme="light"] .contact-spotlight .spotlight {
+  background: linear-gradient(180deg, #e9e6df 0%, #e9e6df 56%, #d8d3c8 100%);
+}
+html[data-site-theme="light"] .contact-spotlight .spotlight-header {
+  background-color: #e9e6df;
+}
+html[data-site-theme="light"] .contact-spotlight .spotlight-header svg {
+  fill: #262421;
+}
+
+/* ---- Blog List & Blog Article Inner Pages (Day Mode: #E9E6DF paper, crisp black ink) ---- */
+html[data-site-theme="light"] .bl,
+html[data-site-theme="light"] .ba {
+  color: #121110;
+}
+html[data-site-theme="light"] .bl-pill {
+  color: #121110;
+  background: rgba(18, 17, 16, 0.06);
+  border-color: rgba(18, 17, 16, 0.16);
+}
+html[data-site-theme="light"] .bl-h1-b {
+  color: #121110;
+}
+html[data-site-theme="light"] .bl-search {
+  color: #121110;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 116, 255, 0.28);
+}
+html[data-site-theme="light"] .bl-search-ico {
+  color: #f5f2eb;
+  background: rgba(18, 17, 16, 0.55);
+}
+html[data-site-theme="light"] .bl-rcard {
+  color: #121110;
+}
+html[data-site-theme="light"] .bl-rcard-img {
+  border-color: rgba(18, 17, 16, 0.15);
+  box-shadow: 0 24px 48px -24px rgba(18, 17, 16, 0.35);
+}
+html[data-site-theme="light"] .bl-rcard-meta {
+  color: rgba(18, 17, 16, 0.62);
+}
+html[data-site-theme="light"] .bl-rcard-meta b {
+  color: #005FD6;
+}
+html[data-site-theme="light"] .bl-cue {
+  color: rgba(18, 17, 16, 0.72);
+}
+html[data-site-theme="light"] .bl-cue-mouse {
+  border-color: rgba(18, 17, 16, 0.72);
+}
+html[data-site-theme="light"] .bl-row-meta {
+  color: rgba(18, 17, 16, 0.62);
+}
+html[data-site-theme="light"] .bl-row-p {
+  color: rgba(18, 17, 16, 0.72);
+}
+html[data-site-theme="light"] .bl-chip {
+  color: #005FD6;
+  background: rgba(0, 116, 255, 0.12);
+  border-color: rgba(0, 116, 255, 0.28);
+}
+html[data-site-theme="light"] .bl-btn:not(.is-solid) {
+  color: #fff;
+  background: #0074FF;
+  border-color: #0074FF;
+}
+html[data-site-theme="light"] .bl-btn:not(.is-solid):hover {
+  background: #005FD6;
+  border-color: #005FD6;
+}
+html[data-site-theme="light"] .bl-frame {
+  border-color: rgba(18, 17, 16, 0.16);
+  background: #f4f1ea;
+  box-shadow: 0 36px 70px -36px rgba(18, 17, 16, 0.34);
+}
+html[data-site-theme="light"] .bl-pg {
+  color: rgba(18, 17, 16, 0.8);
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(18, 17, 16, 0.16);
+}
+html[data-site-theme="light"] .bl-pg:hover:not(:disabled):not(.is-on) {
+  color: #121110;
+  border-color: rgba(18, 17, 16, 0.45);
+}
+html[data-site-theme="light"] .bl-pg.is-on {
+  color: #ffffff;
+  background: #0074FF;
+  border-color: #0074FF;
+}
+html[data-site-theme="light"] .bl-pg-gap,
+html[data-site-theme="light"] .bl-pg-info {
+  color: rgba(18, 17, 16, 0.58);
+}
+html[data-site-theme="light"] .ba {
+  background: radial-gradient(900px 500px at 50% -10%, rgba(10, 132, 255, 0.1), transparent 70%);
+}
+html[data-site-theme="light"] .ba-prog {
+  background: rgba(18, 17, 16, 0.08);
+}
+html[data-site-theme="light"] .ba-lede,
+html[data-site-theme="light"] .ba-sec p {
+  color: rgba(18, 17, 16, 0.78);
+}
+html[data-site-theme="light"] .ba-cover {
+  border-color: rgba(18, 17, 16, 0.14);
+  box-shadow: 0 36px 80px -36px rgba(18, 17, 16, 0.34);
+}
+html[data-site-theme="light"] .ba-toc-t {
+  color: rgba(18, 17, 16, 0.55);
+}
+html[data-site-theme="light"] .ba-toc ol {
+  border-left-color: rgba(18, 17, 16, 0.14);
+}
+html[data-site-theme="light"] .ba-toc button {
+  color: rgba(18, 17, 16, 0.62);
+}
+html[data-site-theme="light"] .ba-toc button span {
+  color: rgba(18, 17, 16, 0.4);
+}
+html[data-site-theme="light"] .ba-toc button:hover,
+html[data-site-theme="light"] .ba-toc button.is-on {
+  color: #121110;
+}
+html[data-site-theme="light"] .ba-take {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(0, 116, 255, 0.28);
+}
+html[data-site-theme="light"] .ba-take-t {
+  color: #005FD6;
+}
+html[data-site-theme="light"] .ba-tick {
+  color: #ffffff;
+}
+html[data-site-theme="light"] .ba-orig {
+  color: rgba(18, 17, 16, 0.62);
+}
+html[data-site-theme="light"] .ba-orig:hover {
+  color: #121110;
+}
+html[data-site-theme="light"] .ba-more-card {
+  color: #121110;
+  background: rgba(255, 255, 255, 0.74);
+  border-color: rgba(18, 17, 16, 0.14);
+}
+html[data-site-theme="light"] .ba-more-card:hover {
+  background: #ffffff;
+  border-color: rgba(0, 116, 255, 0.45);
+}
+html[data-site-theme="light"] .ba-more-k {
+  color: rgba(18, 17, 16, 0.55);
+}
+
+/* ---- Case Study List & Detail Inner Pages (Day Mode: #E9E6DF paper, crisp black ink) ---- */
+html[data-site-theme="light"] .cs-iron {
+  color: #121110;
+}
+html[data-site-theme="light"] .cs-iron .header {
+  background: linear-gradient(180deg, rgba(233, 230, 223, 0.85) 0%, rgba(233, 230, 223, 0) 100%);
+}
+html[data-site-theme="light"] .cs-iron .logo img {
+  filter: none;
+}
+html[data-site-theme="light"] .cs-iron .cs-work-k {
+  color: #005FD6;
+}
+html[data-site-theme="light"] .cs-iron .cs-work-h {
+  color: #121110;
+}
+html[data-site-theme="light"] .cs-iron .cs-work-p {
+  color: rgba(18, 17, 16, 0.72);
+}
+html[data-site-theme="light"] .csd {
+  color: #121110;
+}
+html[data-site-theme="light"] .csd-meta {
+  color: rgba(18, 17, 16, 0.65);
+}
+html[data-site-theme="light"] .csd-chip {
+  color: #ffffff;
+  background: #0074FF;
+}
+html[data-site-theme="light"] .csd-dot {
+  background: rgba(18, 17, 16, 0.4);
+}
+html[data-site-theme="light"] .csd-title {
+  color: #121110;
+}
+html[data-site-theme="light"] .csd-lede,
+html[data-site-theme="light"] .csd-p {
+  color: rgba(18, 17, 16, 0.8);
+}
+html[data-site-theme="light"] .csd-tags li {
+  border-color: rgba(18, 17, 16, 0.18);
+  color: #121110;
+  background: rgba(255, 255, 255, 0.55);
+}
+html[data-site-theme="light"] .csd-results,
+html[data-site-theme="light"] .csd-stat + .csd-stat,
+html[data-site-theme="light"] .csd-sec {
+  border-color: rgba(18, 17, 16, 0.14);
+}
+html[data-site-theme="light"] .csd-stat-v,
+html[data-site-theme="light"] .csd-k,
+html[data-site-theme="light"] .csd-next-ico {
+  color: #005FD6;
+}
+html[data-site-theme="light"] .csd-stat-l {
+  color: rgba(18, 17, 16, 0.65);
+}
+html[data-site-theme="light"] .csd-steps li {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(18, 17, 16, 0.12);
+}
+html[data-site-theme="light"] .csd-step-n {
+  color: rgba(18, 17, 16, 0.55);
+}
+html[data-site-theme="light"] .csd-steps h3 {
+  color: #121110;
+}
+html[data-site-theme="light"] .csd-steps p {
+  color: rgba(18, 17, 16, 0.72);
+}
+html[data-site-theme="light"] .csd-next {
+  color: #121110;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(18, 17, 16, 0.14);
+}
+html[data-site-theme="light"] .csd-next:hover {
+  background: #ffffff;
+  border-color: rgba(0, 116, 255, 0.45);
+}
+
+/* ==========================================================================
+   DARK (NIGHT) MODE — Black / dark backgrounds with white / light text
+   (Hero #top, AboutReveal, Footer, and Testimonials green board are untouched.)
+   ========================================================================== */
+
+html[data-site-theme="dark"] {
+  --bm-exit-paper: #0b0e14;
+  --bm-exit-ink: #f5f7fa;
+  --bm-exit-mut: #9aa4b4;
+  --awards-bg: #0b0e14;
+}
+
+/* ---- Key Facts (Dark Mode) ---- */
+html[data-site-theme="dark"] .kf-root {
+  --kf-dark: #f5f7fa;
+  --kf-light: #1e2533;
+  --kf-cream: #161c28;
+  --kf-line: rgba(255, 255, 255, 0.16);
+  color: #f5f7fa;
+}
+html[data-site-theme="dark"] .kf-bg-grad {
+  background: linear-gradient(0deg, #0b0e14 0%, #151b26 100%) !important;
+}
+html[data-site-theme="dark"] .kf-card-projects {
+  background-color: #161d2a !important;
+  color: #f5f7fa !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+html[data-site-theme="dark"] .kf-card-projects .kf-title,
+html[data-site-theme="dark"] .kf-card-projects .kf-small,
+html[data-site-theme="dark"] .kf-card-projects .kf-number {
+  color: #f5f7fa !important;
+}
+html[data-site-theme="dark"] .kf-card-circle {
+  background-color: #0b0f17 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+html[data-site-theme="dark"] .kf-partners-title {
+  color: #ffffff !important;
+}
+html[data-site-theme="dark"] .kf-partner-name {
+  color: rgba(245, 247, 250, 0.78) !important;
+}
+html[data-site-theme="dark"] .kf-partner-cell {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+html[data-site-theme="dark"] .kf-line-bar {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+html[data-site-theme="dark"] .kf-plus-svg {
+  color: #f5f7fa;
+}
+html[data-site-theme="dark"] .kf-dot {
+  background-color: #f5f7fa !important;
+}
+
+/* ---- Ring Gallery / Services (Dark Mode) ---- */
+html[data-site-theme="dark"] .rg-scope {
+  --rg-paper: #070a0f;
+  --rg-paper-deep: #0c1018;
+  --rg-ink: #f5f7fa;
+  --rg-cream: #0d1118;
+  --rg-light: #111722;
+  --rg-line: #182130;
+  --rg-dark: #070a0f;
+  --rg-text-bg: #0b0e14;
+  --rg-text-ink: #f5f7fa;
+}
+html[data-site-theme="dark"] .rg-stage {
+  --rg-text-bg: #0b0e14 !important;
+  --rg-text-ink: #f5f7fa !important;
+  background: #0d1118;
+}
+html[data-site-theme="dark"] .rg-page {
+  background: #0b0e14 !important;
+}
+html[data-site-theme="dark"] .rg-mist {
+  background:
+    radial-gradient(60% 70% at 18% 100%, rgba(11, 14, 20, 0.88), transparent 70%),
+    radial-gradient(55% 60% at 82% 100%, rgba(11, 14, 20, 0.82), transparent 72%),
+    linear-gradient(to top, rgba(7, 10, 15, 0.75), transparent 75%);
+}
+html[data-site-theme="dark"] .rg-hud {
+  color: #f5f7fa;
+}
+html[data-site-theme="dark"] .rg-hud-h em {
+  color: rgba(245, 247, 250, 0.46);
+}
+html[data-site-theme="dark"] .rg-hud-sub {
+  color: rgba(245, 247, 250, 0.65);
+}
+
+/* ---- Client Showcase (Dark Mode: black bg, white text) ---- */
+html[data-site-theme="dark"] .cs-section {
+  background: color-mix(in srgb, #0b0e14 calc((1 - var(--cs-p)) * 100%), #000000);
+}
+html[data-site-theme="dark"] .cs-arena::before {
+  background: radial-gradient(120% 90% at 50% 0%, #121620 0%, #000000 60%);
+}
+html[data-site-theme="dark"] .cs-title {
+  color: #f4f4f4;
+}
+html[data-site-theme="dark"] .cs-ch {
+  color: color-mix(in srgb, #9ec1ff calc(var(--g) * 100%), #f4f4f4);
+}
+html[data-site-theme="dark"] .cs-sub {
+  color: rgba(244, 244, 244, 0.66);
+}
+
+/* ---- ScrollOverHero / Testimonials Outer Backdrop ONLY (Dark Mode) ----
+   The inner green board (.fd-hwn) stays green in BOTH modes. */
+html[data-site-theme="dark"] .soh-base-wrap {
+  background-color: #000000;
+}
+html[data-site-theme="dark"] .soh-panel {
+  background-color: #090c12 !important;
+}
+
+/* ---- Awards & Milestones (Dark Mode) ---- */
+html[data-site-theme="dark"] .fd-hil {
+  --fd-hil-paper: #0b0e14;
+  --fd-hil-ink: #f5f7fa;
+  --fd-hil-mut: #9aa4b4;
+  --fd-hil-line: rgba(255, 255, 255, 0.18);
+  --fd-hil-red: #ff6b4a;
+}
+html[data-site-theme="dark"] .fd-hil-frame {
+  background: #18202c;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+}
+
+/* ---- FAQ Chat Accordion (Dark Mode) ---- */
+html[data-site-theme="dark"] .faq-root {
+  color: #f5f7fa !important;
+}
+html[data-site-theme="dark"] .faq-bg {
+  background: linear-gradient(0deg, #0b0e14 0%, #141923 100%) !important;
+}
+html[data-site-theme="dark"] .faq-title {
+  color: #f5f7fa !important;
+}
+html[data-site-theme="dark"] .faq-sep-line {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+}
+html[data-site-theme="dark"] .faq-sep-label {
+  color: rgba(245, 247, 250, 0.65) !important;
+}
+html[data-site-theme="dark"] .faq-q-btn {
+  background-color: #f1f5f9 !important;
+  color: #0b0e14 !important;
+}
+html[data-site-theme="dark"] .faq-q-btn:hover {
+  background-color: #ffffff !important;
+}
+html[data-site-theme="dark"] .faq-a-box {
+  background-color: #171e2b !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px -10px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-site-theme="dark"] .faq-a-text {
+  color: #eef2f7 !important;
+}
+html[data-site-theme="dark"] .faq-a-dot {
+  background-color: rgba(245, 247, 250, 0.6) !important;
+}
+
+/* ---- Contact Spotlight (Dark Mode) ---- */
+html[data-site-theme="dark"] .contact-spotlight .spotlight {
+  background: linear-gradient(180deg, #0b0e14 0%, #0b0e14 56%, #141923 100%);
+}
+html[data-site-theme="dark"] .contact-spotlight .spotlight-header {
+  background-color: #0b0e14;
+}
+html[data-site-theme="dark"] .contact-spotlight .spotlight-header svg {
+  fill: #f1f5f9;
+}
+html[data-site-theme="dark"] .contact-spotlight .i-link-text {
+  fill: #0b0e14;
+}
+html[data-site-theme="dark"] .contact-spotlight .i-button.is-ready:hover .i-link-text,
+html[data-site-theme="dark"] .contact-spotlight .i-button.is-ready:focus-visible .i-link-text {
+  fill: #ffffff;
+}
+
+/* ==========================================================================
+   ONE BUTTON STYLE, SITE-WIDE (both themes)
+   Every call-to-action / back / secondary button is the same flat brand-blue box: the exact blue of
+   "Click" in the Clicktots logo (#0074FF, see --ct-blue-btn in index.css), white bold label, 8px corners,
+   no glass / blur. Loaded last, so it wins over the per-page button styles.
+   (Filter tabs and icon-only controls are not buttons in this sense and keep their own look.)
+   ========================================================================== */
+html :is(
+  .ct-btn-primary, .ct-btn-light, .ct-btn-ghost, .ct-btn-ghost-ink,
+  .ct-nav-cta, .ct-back-btn, .ct-menu-btn,
+  .bl-btn, .csd-btn, .csd-cta, .ft-cta, .rk-result-cta, .rk-result-more,
+  .cs-iron .hero-scroll
+) {
+  background: var(--ct-blue-btn) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  border: 1px solid var(--ct-blue-btn) !important;
+  border-radius: var(--ct-btn-radius) !important;
+  box-shadow: 0 10px 26px -12px rgba(0, 116, 255, 0.75) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  font-weight: 700;
+  font-synthesis-weight: auto;
+}
+html :is(
+  .ct-btn-primary, .ct-btn-light, .ct-btn-ghost, .ct-btn-ghost-ink,
+  .ct-nav-cta, .ct-back-btn, .ct-menu-btn,
+  .bl-btn, .csd-btn, .csd-cta, .ft-cta, .rk-result-cta, .rk-result-more,
+  .cs-iron .hero-scroll
+):hover {
+  background: var(--ct-blue-hover) !important;
+  border-color: var(--ct-blue-hover) !important;
+  color: #fff !important;
+  box-shadow: 0 14px 34px -12px rgba(0, 116, 255, 0.9) !important;
+}
+html :is(.ct-btn-primary, .ct-btn-light, .ct-btn-ghost, .ct-btn-ghost-ink, .ct-nav-cta, .ct-back-btn, .ct-menu-btn, .bl-btn, .csd-btn, .csd-cta, .ft-cta, .rk-result-cta, .rk-result-more, .cs-iron .hero-scroll) svg {
+  color: #fff !important;
+  stroke: currentColor;
+}
+/* the small arrow box inside a button: translucent white on the blue */
+html .cs-iron .hero-scroll .btn-icon {
+  background: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+/* "Skip to the next part" used to be a bare text link: give it button padding */
+html .rk-result-more {
+  padding: 13px 22px !important;
+  font-size: 14px;
+}
+
+/* theme switch: no colour fades under the circular wipe (see hooks/useSiteTheme.js) */
+html.ct-theme-switching *,
+html.ct-theme-switching *::before,
+html.ct-theme-switching *::after {
+  transition: none !important;
+}
+
+/* ═══ Day / dark switch (SiteThemeToggle.jsx): a pill with sun | moon, a knob slides under the active one ═══ */
+.ct-switch {
+  --sw-h: 36px;
+  --sw-pad: 3px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: calc(var(--sw-h) * 2 - var(--sw-pad) * 2);
+  height: var(--sw-h);
+  padding: var(--sw-pad);
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  background: rgba(18, 17, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.3s, border-color 0.3s;
+}
+.ct-switch:focus-visible { box-shadow: 0 0 0 2px #0a84ff; }
+.ct-switch-knob {
+  position: absolute;
+  top: var(--sw-pad);
+  left: var(--sw-pad);
+  width: calc(var(--sw-h) - var(--sw-pad) * 2 - 2px);
+  height: calc(var(--sw-h) - var(--sw-pad) * 2 - 2px);
+  border-radius: 50%;
+  background: #3a3a3c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s cubic-bezier(0.33, 1, 0.68, 1), background 0.2s ease;
+}
+.ct-switch.is-dark .ct-switch-knob { transform: translateX(calc(var(--sw-h) - var(--sw-pad) * 2)); }
+.ct-switch-ico {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s, transform 0.3s;
+}
+.ct-switch-ico svg { width: 16px; height: 16px; }
+.ct-switch-ico.is-on { color: #fff; }
+.ct-switch:hover .ct-switch-ico:not(.is-on) { color: rgba(255, 255, 255, 0.8); }
+/* the pill wears the navbar's glass: dark glass over dark sections, light glass over light ones */
+.ct-switch { transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+html[data-nav-tone="light"] .ct-switch {
+  background: rgba(246, 243, 236, 0.94);
+  border-color: rgba(18, 17, 16, 0.1);
+  box-shadow: 0 12px 30px -12px rgba(18, 17, 16, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(18, 17, 16, 0.08);
+}
+html[data-nav-tone="light"] .ct-switch-knob { background: #121110; }
+html[data-nav-tone="light"] .ct-switch-ico { color: rgba(18, 17, 16, 0.45); }
+html[data-nav-tone="light"] .ct-switch-ico.is-on { color: #fff; }
+html[data-nav-tone="light"] .ct-switch:hover .ct-switch-ico:not(.is-on) { color: rgba(18, 17, 16, 0.75); }
+html[data-nav-tone="dark"] .ct-switch { background: rgba(10, 14, 22, 0.56); }
+/* wide screens: top-right corner, level with the navbar row */
+.ct-switch-corner {
+  position: absolute;
+  top: 0;
+  right: calc(24px + var(--ct-sbw, 0px));
+  height: 100%;
+  padding-top: inherit;
+  align-items: center;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ct-switch { --sw-h: 32px; }
+  .ct-switch-ico svg { width: 14px; height: 14px; }
+}
+@media (min-width: 1280px) {
+  .ct-switch { --sw-h: 40px; }
+}
+@media (max-width: 639px) {
+  .ct-switch { --sw-h: 34px; }
+  .ct-switch-ico svg { width: 15px; height: 15px; }
+}
+@media (min-width: 1440px) {
+  .ct-switch.ct-switch-inline { display: none; }
+}
+@media (max-width: 1439px) {
+  .ct-switch-corner { display: none !important; }
+}
+
+/* the wipe's snapshot layer must never block clicks – the switch (and the page) stay clickable while it runs */
+::view-transition {
+  pointer-events: none;
+}
+/* the switch's knob keeps its slide even while the rest of the page switches colours instantly */
+html.ct-theme-switching .ct-switch-knob {
+  transition: transform 0.22s cubic-bezier(0.33, 1, 0.68, 1) !important;
+}

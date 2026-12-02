@@ -1,0 +1,337 @@
+/* Purpose: Implement the Footer components module, keeping this responsibility separate for maintainability. */
+/* ───────── Footer ─────────
+   .ft-wrap clips the footer; the footer itself is fixed to the bottom of the screen, so the
+   page scrolls away from it and reveals it. Phones: plain static footer. */
+.ft-wrap {
+  --ft-h: clamp(680px, 80svh, 840px); /* extra room so Clicktots stays clear below the icons */
+  /* hover light colours (same blue as the "Talk to Our Experts" button) */
+  --ft-l1: #eaf4ff;
+  --ft-l2: #5db0ff;
+  --ft-l3: #0a84ff;
+  --ft-rgb: 10, 132, 255;
+  --ft-padx: 16px; /* the navbar's side padding */
+  position: relative;
+  height: var(--ft-h);
+  clip-path: inset(0);
+  background: #05070c;
+}
+@media (min-width: 640px) { .ft-wrap { --ft-padx: 24px; } }
+@media (min-width: 1280px) { .ft-wrap { --ft-padx: 32px; } }
+.ft {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ft-h);
+  overflow: hidden;
+  color: #fff;
+  background: #05070c;
+}
+
+/* ── background scene ── */
+.ft-bg { position: absolute; inset: 0; pointer-events: none; }
+.ft-scene {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; top: 0;
+}
+.ft-sky {
+  position: absolute; inset: -4% 0 0 0;
+  background: #05070c url("/space/milkyway.webp") center / cover no-repeat;
+  transform: scale(1.08);
+  will-change: transform;
+}
+/* Moon surface: shown at its natural proportions (full width, mountain ridge + craters), anchored by the
+   TOP of the ridge so only the foreground at the BOTTOM is cropped, never the mountains. */
+.ft-moon {
+  --mw: max(100vw, calc(var(--ft-h) * 1.9)); /* image width: always wide enough to fill the area */
+  position: absolute; left: 0; right: 0; bottom: 0; top: 44%;
+  background: none center top / var(--mw) auto no-repeat;
+  background-position: center calc(var(--mw) * -0.25); /* start at the mountain peaks (the image's top half is empty sky) */
+}
+/* the picture is only requested once the footer is near (Footer.jsx adds .is-near); phones get the lighter file */
+.ft-moon.is-near { background-image: url("/layers/d/moonscape.webp"); }
+@media (max-width: 767px) { .ft-moon.is-near { background-image: url("/layers/m/moonscape.webp"); } }
+.ft-mist {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+  background: linear-gradient(to top, rgba(5, 7, 12, 0.7) 0%, rgba(5, 7, 12, 0.25) 50%, rgba(5, 7, 12, 0) 100%);
+}
+.ft-halo {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease;
+  background: radial-gradient(340px circle at var(--hx, 50%) var(--hy, 75%), rgba(var(--ft-rgb), 0.22), rgba(var(--ft-rgb), 0.08) 45%, transparent 70%);
+}
+.ft.is-lit .ft-halo { opacity: 1; }
+
+.ft-sparks { position: absolute; inset: 0; overflow: hidden; }
+.ft-sparks i {
+  position: absolute; display: block; border-radius: 50%;
+  background: #5db0ff;
+  box-shadow: 0 0 8px 2px rgba(var(--ft-rgb), 0.75);
+  opacity: 0;
+  animation: ft-spark linear infinite;
+}
+@keyframes ft-spark {
+  0%   { opacity: 0;   transform: translate3d(0, 0, 0); }
+  15%  { opacity: 0.9; }
+  50%  { opacity: 0.35; transform: translate3d(14px, -60px, 0); }
+  85%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: translate3d(-10px, -130px, 0); }
+}
+
+/* ── content ── */
+.ft-top {
+  /* above the giant wordmark layer (.ft-bottom), which used to sit on top of the lower links and the
+     Google Partner badge and swallowed their clicks; only real controls catch the pointer, so the
+     wordmark's hover light still works everywhere else */
+  position: relative; z-index: 3; pointer-events: none;
+  /* same left / right edges as the navbar (max-w-7xl): the left block starts under the logo, the last column ends under the "Talk to Our Experts" button */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  width: min(80rem, calc(100% - 2 * var(--ft-padx)));
+  margin-inline: auto;
+  padding: clamp(26px, 3.8vh, 42px) 0 0;
+  will-change: transform, opacity;
+}
+.ft-tag {
+  margin: 0 0 1.1rem;
+  font-weight: 700; font-synthesis: weight; font-synthesis-weight: auto; line-height: 1.3;
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(5, 7, 12, 0.9);
+}
+/* column headings: an accent eyebrow with a short bar under it, so they read as headings and not as one more link */
+.ft-col h4 {
+  position: relative;
+  margin: 0 0 1.5rem; padding-bottom: 0.55rem;
+  font-weight: 700; font-synthesis: weight; font-synthesis-weight: auto;
+  font-size: 1rem; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #ffb547;
+  text-shadow: 0 1px 10px rgba(5, 7, 12, 0.92);
+}
+.ft-col h4::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 22px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #ffb547, #0074ff);
+}
+.ft-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.95rem; }
+.ft-col a, .ft-col button {
+  display: inline-block; padding: 0; border: 0; background: none; cursor: pointer;
+  text-align: left; text-decoration: none;
+  font-size: 1rem; font-weight: 500; color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 10px rgba(5, 7, 12, 0.95);
+  transition: color 0.2s, transform 0.25s;
+}
+.ft-col a:hover, .ft-col button:hover { color: #fff; transform: translateX(4px); }
+
+.ft-top a, .ft-top button, .ft-top input, .ft-top label { pointer-events: auto; }
+
+/* Google Partner badge, under "Follow us" */
+.ft-col h4.ft-partner-h { margin: 1.8rem 0 0.8rem; }
+.ft-col a.ft-badge {
+  position: relative; z-index: 1;
+  display: block; width: clamp(104px, 8.5vw, 132px); margin-top: 0;
+  border-radius: 10px; transition: transform 0.25s, filter 0.25s;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.35));
+}
+.ft-col a.ft-badge:hover { transform: translateY(-2px); filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45)); }
+.ft-col a.ft-badge:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ft-badge img { display: block; width: 100%; height: auto; }
+
+/* ── giant wordmark ── */
+/* ── giant wordmark ── */
+.ft-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; flex-direction: column;
+  padding: 0 3vw;
+  cursor: default;
+}
+.ft-word {
+  will-change: transform;
+  transform: translate3d(0, 18%, 0); /* same crop as WORD_CROP in Footer.jsx (reduced motion) */
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0.55) 100%);
+}
+.ft-word svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.ft-lit { transition: opacity 0.45s ease; }
+.ft-copy {
+  position: static; order: -1; margin: 0 0 0.6rem;
+  text-align: center; pointer-events: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(5, 7, 12, 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-sparks i { animation: none; opacity: 0.5; }
+}
+
+/* ── tablets ── */
+@media (max-width: 1023px) {
+  .ft-top { grid-template-columns: 1fr; row-gap: 2rem; }
+  .ft-col a.ft-badge { width: 100px; }
+}
+
+/* ── phones: normal static footer (no reveal) ── */
+@media (max-width: 767px) {
+  .ft-wrap { height: auto; clip-path: none; }
+  .ft { position: relative; height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .ft-wrap { --ft-padx: max(20px, env(safe-area-inset-left)); }
+  .ft-top {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+    padding: 64px 0 1.5rem;
+  }
+  .ft-tag { font-size: 1.062rem; }
+  .ft-col h4 { margin-bottom: 1rem; font-size: 0.906rem; }
+  .ft-col ul { gap: 0.75rem; }
+  .ft-col a, .ft-col button { font-size: 0.906rem; padding: 2px 0; }
+  .ft-col a.ft-badge { width: 84px; border-radius: 8px; }
+  .ft-moon { top: 34%; background-size: cover; background-position: center top; }
+
+  /* giant wordmark: only its top half shows, like on desktop; the copyright line sits above it */
+  .ft-bottom {
+    position: relative; margin-top: auto;
+    display: flex; flex-direction: column;
+    padding: 1.5rem 16px 0; overflow: hidden;
+  }
+  .ft-copy { position: static; order: -1; margin: 0 0 0.9rem; font-size: 0.844rem; }
+  .ft-word {
+    transform: none;
+    /* the SVG is 1000 × 170: hiding ~33 % of its height = 0.15 × 0.33 ≈ 5 % of its width */
+    margin-bottom: -5%;
+  }
+}
+
+/* phones: revealed from underneath like desktop (Footer.jsx adds .is-reveal-m once the footer fits the screen) */
+@media (max-width: 767px) {
+  .ft-wrap.is-reveal-m { height: var(--ft-mh, auto); clip-path: inset(0); }
+  .ft-wrap.is-reveal-m .ft { position: fixed; left: 0; right: 0; bottom: 0; height: auto; }
+  .ft-wrap.is-reveal-m .ft-top { will-change: transform, opacity; }
+  .ft-wrap.is-reveal-m .ft-word { transform: none; }
+}
+
+/* phones: a more compact footer, so the whole thing fits on one screen under the navbar (needed for the reveal) */
+@media (max-width: 767px) {
+  .ft-top { padding-top: 26px; padding-bottom: 0.75rem; row-gap: 1.6rem; }
+  .ft-tag { font-size: 1.062rem; margin-bottom: 0.4rem; }
+  .ft-col h4 { margin-bottom: 0.75rem; }
+  .ft-col ul { gap: 0.5rem; }
+  .ft-bottom { padding-top: 0.6rem; }
+}
+
+
+/* ── contact block (left): "You've come this far. Let's Connect!" + phone, email, address ── */
+.ft-contact { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+.ft-contact li { display: flex; align-items: flex-start; gap: 0.75rem; }
+.ft-contact svg { flex: none; margin-top: 0.2rem; color: #ffb547; filter: drop-shadow(0 1px 6px rgba(5, 7, 12, 0.9)); }
+.ft-contact a, .ft-contact address {
+  font-style: normal; text-decoration: none;
+  font-size: 1.0625rem; font-weight: 600; font-synthesis-weight: auto; line-height: 1.6;
+  color: #fff; text-shadow: 0 1px 10px rgba(5, 7, 12, 0.95);
+}
+.ft-contact a { transition: color 0.2s; }
+.ft-contact a:hover { color: #5db0ff; }
+.ft-contact address span { display: block; font-weight: 500; color: rgba(255, 255, 255, 0.88); }
+
+/* ── services: all 21, in three folder groups ── */
+.ft-svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; column-gap: clamp(1.5rem, 3vw, 4rem); align-items: start; }
+.ft-col .ft-svc-cat {
+  display: block; margin-bottom: 0.7rem; padding-left: 0.65rem;
+  border-left: 3px solid var(--cat, #ffb547);
+  font-size: 1.0625rem; font-weight: 700; font-synthesis-weight: auto; letter-spacing: 0.03em; line-height: 1.2;
+  color: #fff;
+}
+.ft-svc-group ul { gap: 0.62rem; }
+.ft-col .ft-svc-group ul a { font-size: 0.938rem; line-height: 1.3; }
+
+
+/* ── Follow us: white tiles around the brand icons ── */
+.ft-col ul.ft-socials { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; }
+.ft-col .ft-socials a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(5, 7, 12, 0.45);
+  transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+}
+.ft-col .ft-socials svg { width: 22px; height: 22px; }
+.ft-col .ft-socials a:hover {
+  transform: translateY(-3px);
+  background: #f3f7ff;
+  box-shadow: 0 8px 20px rgba(10, 132, 255, 0.3);
+}
+.ft-col .ft-socials a:focus-visible { outline: 2px solid #5db0ff; outline-offset: 4px; }
+@media (max-width: 1023px) { .ft-col ul.ft-socials { max-width: none; } }
+@media (max-width: 767px) {
+  .ft-col ul.ft-socials { max-width: none; gap: 0.65rem; }
+  .ft-col .ft-socials a { width: 40px; height: 40px; border-radius: 10px; }
+  .ft-col .ft-socials svg { width: 20px; height: 20px; }
+}
+
+/* ── a dark block behind the text so it reads clearly over the stars and the moon ── */
+.ft-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(5, 7, 12, 0.8) 0%, rgba(5, 7, 12, 0.66) 48%, rgba(5, 7, 12, 0.3) 72%, rgba(5, 7, 12, 0) 90%);
+}
+
+/* ── Follow us (under the address) and Our Partner (under Web Development) ── */
+.ft-follow { margin-top: clamp(1.4rem, 3vh, 2rem); }
+.ft-follow h4 { margin-bottom: 1rem; }
+.ft-partner { margin-top: clamp(1.4rem, 3vh, 2rem); }
+.ft-col .ft-partner h4 { margin-bottom: 0.9rem; }
+
+/* ── individual service pages: location links above the wordmark (static footer, no scroll reveal) ── */
+.ft-wrap.ft-loc { height: auto; clip-path: none; }
+.ft-wrap.ft-loc .ft { position: relative; height: auto; display: flex; flex-direction: column; }
+.ft-wrap.ft-loc .ft-scrim { background: linear-gradient(to bottom, rgba(5, 7, 12, 0.82) 0%, rgba(5, 7, 12, 0.72) 82%, rgba(5, 7, 12, 0.3) 100%); }
+.ft-wrap.ft-loc .ft-top { padding-bottom: 0.5rem; will-change: auto; }
+.ft-wrap.ft-loc .ft-sky { transform: none; will-change: auto; inset: 0; }
+.ft-locations {
+  position: relative; z-index: 3;
+  /* same edges as the navbar logo and button; the three lists are spread evenly between them */
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: clamp(1.5rem, 3vw, 3.5rem);
+  width: min(80rem, calc(100% - 2 * var(--ft-padx)));
+  margin: clamp(1.5rem, 3vh, 2.5rem) auto 0;
+  padding-top: clamp(1.4rem, 3vh, 2rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.ft-locations h4 {
+  margin: 0 0 1rem; font-size: 1.0625rem; font-weight: 700; font-synthesis-weight: auto; letter-spacing: 0.02em;
+  color: #ffb547; text-shadow: 0 1px 10px rgba(5, 7, 12, 0.92);
+}
+.ft-locations ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.ft-locations li {
+  font-size: 0.875rem; font-weight: 600; font-synthesis-weight: auto; line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 10px rgba(5, 7, 12, 0.95);
+}
+.ft-wrap.ft-loc .ft-bottom {
+  position: relative; margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.ft-wrap.ft-loc .ft-copy { position: static; order: -1; margin: 0 0 0.9rem; }
+.ft-wrap.ft-loc .ft-word { transform: none; margin-bottom: -4%; }
+.ft-wrap.ft-loc .ft-moon { top: 34%; background-size: cover; background-position: center bottom; }
+
+
+@media (max-width: 1023px) { .ft-locations { grid-template-columns: repeat(2, auto); row-gap: 2rem; } }
+@media (max-width: 767px) {
+  .ft-locations { grid-template-columns: 1fr; }
+  .ft-locations li { font-size: 0.844rem; }
+  .ft-wrap.ft-loc .ft-word { margin-bottom: -5%; }
+}
+
+/* the giant footer wordmark is Michroma. typography.css forces one font on every element with !important,
+   so this rule needs the extra :root specificity to win (and stays out of every other text on the site) */
+:root .ft-word svg text { font-family: "Michroma", "Inter Tight Variable", sans-serif !important; letter-spacing: 0; }
+
+/* phones: services in two columns (Digital Marketing's nine take the full row in two columns) */
+@media (max-width: 767px) {
+  .ft-svc-grid { grid-template-columns: 1fr 1fr; justify-content: stretch; column-gap: 1.25rem; row-gap: 1.6rem; }
+  .ft-svc-group:first-child { grid-column: 1 / -1; }
+  .ft-svc-group:first-child ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1.25rem; }
+  .ft-col .ft-svc-cat { font-size: 1rem; }
+  .ft-col .ft-svc-group ul a { font-size: 0.875rem; }
+  .ft-contact a, .ft-contact address { font-size: 0.938rem; }
+}

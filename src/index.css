@@ -1,0 +1,347 @@
+/* Purpose: Implement the index index.css module, keeping this responsibility separate for maintainability. */
+@import "tailwindcss";
+
+/* Hover colours also play on phones / tablets. Tailwind 4 limits `hover:` (and `group-hover:`) to mouse
+   devices; here they also match while a finger is pressing (:active), so a tap shows the same colour change. */
+@custom-variant hover (&:hover, &:active);
+
+/* ---- Selene Earthrise hero (tokens are namespaced; no existing font/colour is overridden) ---- */
+@theme {
+  /* One font stack for the whole site: the exact stack used by the hero line
+     (headings: Faculty Glyphic; everything else: Inter Tight; both loaded from @fontsource in main.jsx).
+     Every Tailwind family utility (font-sans / font-serif / font-mono / font-hero /
+     font-telemetry) resolves to it, so nothing falls back to another typeface. */
+  --font-hero: Faculty Glyphic, Inter Tight Variable, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  --font-sans: Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  --font-serif: Faculty Glyphic, Inter Tight Variable, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  --font-mono: Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  --font-telemetry: Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+
+  --color-void: #05070c;
+  --color-regolith: #c9ccd3;
+  --color-earth: #6fb6ff;
+
+  /* normal, comfortable text sizes (Tailwind text-xs / text-sm / text-base) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+
+  --text-label: 0.8rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.1em;
+}
+
+@layer base {
+  /* Same stack on the root, and on form controls (they don't inherit by default). */
+  html,
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  }
+  /* Faculty Glyphic has a single weight (400): never synthesise a fake bold. Inter Tight is variable (real weights). */
+  html {
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: auto; /* optimizeLegibility is slow on low-end phones */
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+@layer utilities {
+  .h-screen-s {
+    height: 100svh;
+  }
+
+  /* HUD corner brackets. */
+  .brackets {
+    background:
+      linear-gradient(currentColor, currentColor) top left / 14px 1px,
+      linear-gradient(currentColor, currentColor) top left / 1px 14px,
+      linear-gradient(currentColor, currentColor) top right / 14px 1px,
+      linear-gradient(currentColor, currentColor) top right / 1px 14px,
+      linear-gradient(currentColor, currentColor) bottom left / 14px 1px,
+      linear-gradient(currentColor, currentColor) bottom left / 1px 14px,
+      linear-gradient(currentColor, currentColor) bottom right / 14px 1px,
+      linear-gradient(currentColor, currentColor) bottom right / 1px 14px;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Lenis base styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+/* Lenis' default hides the page scrollbar while stopped (About page open). That
+   changes the viewport width mid-animation and forces a full-page relayout at the
+   click = the "stuck" zoom. Keep the scrollbar; Lenis still blocks wheel scrolling. */
+html.lenis.lenis-stopped { overflow: visible; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Hero displays immediately on first paint (no initial blank/fade screen). */
+.ct-hero-in {
+  opacity: 1;
+}
+
+/* ═══ CTA arrow chip (Navbar "Talk to Our Experts"): unified box corner radius ═══ */
+/* Navbar "Talk to Our Experts": a normal .ct-btn-primary (like "Read blog"), sized to sit in the bar */
+.ct-nav-cta { gap: 8px; height: 36px; padding: 0 14px; font-size: 11.5px; letter-spacing: 0.02em; }
+@media (min-width: 1280px) { .ct-nav-cta { height: 42px; padding: 0 20px; font-size: 13px; } }
+
+/* While an inner page locks the home scroll the page scrollbar is hidden (see setScrollLocked in lib/scroll.js);
+   --ct-sbw holds its width so the fixed navbar and theme toggle do not shift sideways. */
+.ct-nav { right: var(--ct-sbw, 0px); }
+.ct-site-theme-wrap { margin-right: var(--ct-sbw, 0px); }
+
+/* Navbar while scrolling: plain frosted glass instead of the costly SVG refraction (see Navbar.jsx) */
+.ct-nav.is-scrolling .fd-lg { --fd-lg-url: blur(0px) !important; }
+
+/* Hero tagline ("Growth starts with an Intelligent Click"): real 700 weight on phones / tablets. */
+@media (max-width: 1023px) {
+  .ct-hero-title {
+    font-weight: 400 !important;
+    font-size: clamp(1.8rem, 8vw, 3.2rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* mobile / tablet nav drawer: ultra glass */
+.ct-ultra-glass {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.02) 100%),
+    rgba(10, 13, 20, 0.42);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    -24px 0 60px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* ═══ Buttons, site-wide ═══
+   One shape for every button except the navbar's blue "Talk to Our Experts" capsule: the 8px corner of the
+   Projects buttons. Labels are bold. Inter Tight is variable, so button labels use a real bold. Brand blue is the primary colour everywhere.
+   Variants: .ct-btn-primary (blue) · .ct-btn-light (white) · .ct-btn-ghost (on dark) · .ct-btn-ghost-ink (on light) */
+:root {
+  --ct-blue: #0a84ff; /* accents, glows, borders, text on dark */
+  --ct-blue-btn: #0074FF; /* filled buttons: the exact blue of "Click" in the Clicktots logo */
+  --ct-blue-hover: #005FD6;
+  --ct-btn-radius: 8px;
+}
+button,
+.ct-btn {
+  font-synthesis-weight: auto;
+}
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  border-radius: var(--ct-btn-radius);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+.ct-btn:active { transform: scale(0.97); }
+.ct-btn:focus-visible { outline: 2px solid var(--ct-blue); outline-offset: 3px; }
+.ct-btn:disabled { opacity: 0.4; pointer-events: none; }
+.ct-btn-primary { background: var(--ct-blue-btn); color: #fff; border: 1px solid var(--ct-blue-btn); box-shadow: 0 10px 26px -12px rgba(10, 132, 255, 0.85); }
+.ct-btn-primary:hover { background: var(--ct-blue-hover); border-color: var(--ct-blue-hover); box-shadow: 0 14px 34px -12px rgba(10, 132, 255, 0.95); }
+.ct-btn-light { background: #fff; color: #0b0c0e; border: 1px solid #fff; }
+.ct-btn-light:hover { background: var(--ct-blue-btn); border-color: var(--ct-blue-btn); color: #fff; }
+.ct-btn-ghost { background: rgba(255, 255, 255, 0.04); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+.ct-btn-ghost:hover { background: rgba(10, 132, 255, 0.16); border-color: var(--ct-blue); }
+.ct-btn-ghost-ink { background: transparent; color: rgba(0, 0, 0, 0.78); border: 1px solid rgba(0, 0, 0, 0.2); }
+.ct-btn-ghost-ink:hover { color: var(--ct-blue); border-color: var(--ct-blue); background: rgba(10, 132, 255, 0.06); }
+
+/* arrows travel in their own direction on hover (any button, and the .ct-arrow-move helper) */
+:is(.ct-btn, .ct-arrow-move, .ft-cta, .bl-btn, .csd-btn, .csd-cta, .rk-result-cta, .rk-result-more, .hero-scroll) svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:is(.ct-btn, .ct-arrow-move, .ft-cta, .bl-btn, .csd-cta, .rk-result-cta):hover .lucide-arrow-up-right { transform: translate(3px, -3px); }
+:is(.ct-btn, .ct-arrow-move, .ft-cta, .bl-btn, .csd-cta, .rk-result-cta):hover .lucide-arrow-right { transform: translateX(4px); }
+:is(.ct-btn, .ct-arrow-move, .bl-btn, .csd-btn):hover .lucide-arrow-left { transform: translateX(-4px); }
+:is(.ct-btn, .ct-arrow-move, .hero-scroll):hover .lucide-arrow-down { transform: translateY(3px); }
+:is(.ct-btn, .ct-arrow-move):hover .lucide-arrow-up { transform: translateY(-3px); }
+/* touch screens: the same move plays while the finger is down */
+@media (hover: none) {
+  :is(.ct-btn, .ct-arrow-move, .ft-cta, .bl-btn, .csd-cta, .rk-result-cta):active .lucide-arrow-up-right { transform: translate(3px, -3px); }
+  :is(.ct-btn, .ct-arrow-move, .ft-cta, .bl-btn, .csd-cta, .rk-result-cta):active .lucide-arrow-right { transform: translateX(4px); }
+  :is(.ct-btn, .ct-arrow-move, .hero-scroll):active .lucide-arrow-down { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-btn, .ct-btn svg { transition: none; }
+}
+
+/* phones: normal-sized buttons (the desktop padding / type made them look oversized) */
+@media (max-width: 639px) {
+  .ct-btn,
+  .ft-cta,
+  .bl-btn,
+  .csd-cta,
+  .rk-result-cta {
+    padding: 0.5rem 0.8rem !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    min-height: 0 !important;
+    gap: 0.45em !important;
+    letter-spacing: 0.04em !important;
+    max-width: 100%;
+  }
+  .ct-btn svg,
+  .ft-cta svg,
+  .bl-btn svg,
+  .csd-cta svg,
+  .rk-result-cta svg {
+    width: 11px !important;
+    height: 11px !important;
+  }
+}
+
+/* ═══ Breadcrumb path on inner pages (components/PageCrumbs) ═══
+   Sits under the navbar, aligned with the page content; inherits the page's text colour (works in both themes). */
+.ct-crumbs {
+  position: absolute;
+  z-index: 30;
+  top: 80px;
+  left: max(20px, calc(50% - 600px));
+  right: 20px;
+  pointer-events: none;
+}
+.ct-crumbs ol { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.ct-crumbs li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; letter-spacing: 0.04em; }
+.ct-crumb-link {
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s, color 0.2s;
+}
+.ct-crumb-link:hover { opacity: 1; color: var(--ct-blue-btn); }
+.ct-crumb-link:focus-visible { outline: 2px solid var(--ct-blue); outline-offset: 3px; opacity: 1; }
+.ct-crumb-sep { font-style: normal; opacity: 0.35; }
+.ct-crumb-current { opacity: 0.95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(46ch, 60vw); }
+
+/* The path is a small glass pill just under the navbar on every inner page. It is NOT sticky any more:
+   it sits at the top of the page's own scroller (position:absolute) and scrolls away with the content. */
+.ct-crumbs {
+  position: absolute;
+  top: 66px; /* phones: the navbar row ends at 56px */
+  left: 16px;
+  right: auto;
+  z-index: 60;
+}
+.ct-crumbs ol {
+  pointer-events: auto;
+  max-width: calc(100vw - 32px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(8, 12, 20, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px -14px rgba(0, 0, 0, 0.6);
+  color: #f5f7fa;
+}
+.ct-crumbs li { font-size: 12.5px; }
+html[data-site-theme="light"] .ct-crumbs ol {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 26px -16px rgba(0, 0, 0, 0.25);
+  color: #121110;
+}
+@media (min-width: 640px) {
+  .ct-crumbs { top: 80px; left: 24px; } /* tablets: navbar row ends at 68px */
+  .ct-crumbs li { font-size: 13px; }
+}
+@media (min-width: 1024px) {
+  .ct-crumbs { top: 86px; left: max(20px, calc(50% - 600px)); }
+  .ct-crumbs ol { max-width: min(760px, calc(100vw - 48px)); padding: 7px 16px; }
+}
+
+/* pinned variant: inside an open services folder (/service/marketing) the folder view is fixed on screen */
+.ct-crumbs.is-pinned { position: fixed; z-index: 60; }
+
+/* Back button on detail pages (a case study, an article, a role) – sits under the breadcrumb */
+.ct-back-btn { gap: 8px; height: 38px; padding: 0 16px 0 12px; font-size: 13px; }
+
+/* Hero scroll symbol (Earthrise HUD): a mouse with a rolling wheel dot + a chevron, centred at the bottom */
+.ct-scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.85); }
+.ct-scroll-mouse { position: relative; width: 22px; height: 34px; border: 1.5px solid currentColor; border-radius: 12px; }
+.ct-scroll-mouse i { position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: currentColor; animation: ct-wheel 1.6s ease-in-out infinite; }
+.ct-scroll-chev { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); animation: ct-chev 1.6s ease-in-out infinite; }
+@keyframes ct-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes ct-chev { 0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.5; } 50% { transform: translateY(4px) rotate(45deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ct-scroll-mouse i, .ct-scroll-chev { animation: none; } }
+
+/* ═══ Services mega menu (Navbar.jsx): crisp text, same type + hover roll as the navbar tabs ═══
+   Inter Tight has real weights – the dark menu uses the
+   tab weight (500) and the light menu the tab's 700, exactly like Home / About / Services. */
+.ct-smenu { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+.ct-smenu .fd-lg, .ct-smenu .fd-lg * { text-shadow: none; }
+.ct-smenu-txt { font-size: 15px; line-height: 1.3; font-weight: 500; letter-spacing: 0.02em; opacity: 0.94; transition: opacity 0.2s ease; }
+.ct-smenu .group:hover .ct-smenu-txt, .ct-smenu .group:focus-visible .ct-smenu-txt { opacity: 1; }
+.ct-smenu--light .ct-smenu-txt { font-weight: 700; opacity: 1; }
+.ct-smenu-txt--btn { color: #fff; opacity: 1; }
+@media (min-width: 1024px) and (max-width: 1279px) { .ct-smenu-txt { font-size: 14px; } }
+.ct-roll { display: grid; overflow: hidden; padding: 0.18em 0; margin: -0.18em 0; }
+.ct-roll > span { grid-area: 1 / 1; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.ct-roll-b { transform: translateY(130%); }
+.group:hover > .ct-roll .ct-roll-a, .group:hover .ct-roll .ct-roll-a, .group:focus-visible .ct-roll .ct-roll-a { transform: translateY(-130%); }
+.group:hover .ct-roll .ct-roll-b, .group:focus-visible .ct-roll .ct-roll-b { transform: translateY(0); }
+@media (hover: none) {
+  .group:hover .ct-roll .ct-roll-a { transform: none; }
+  .group:hover .ct-roll .ct-roll-b { transform: translateY(130%); }
+}
+@media (prefers-reduced-motion: reduce) { .ct-roll > span { transition: none; } }
+
+/* ═══ Scrollbar ═══
+   The browser's own scrollbars are hidden everywhere (they took a strip OUTSIDE the layout); the site draws its
+   own square brand-blue bar inside the layout instead – components/ScrollRail. */
+html, body, * { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.ct-rail {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 9600;
+  width: 4px; border-radius: 0; cursor: pointer; opacity: 0; touch-action: none;
+  background: rgba(255, 255, 255, 0.07);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, opacity 0.3s ease;
+}
+.ct-rail.is-light { background: rgba(18, 17, 16, 0.07); }
+.ct-rail-thumb {
+  position: absolute; top: 0; left: 0; right: 0; height: 40px; border-radius: 0;
+  background: #0a84ff; cursor: grab; will-change: transform;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+/* cursor: the bar widens a little under the pointer and lights up; while dragging it stays wide */
+.ct-rail:hover, .ct-rail.is-drag { width: 9px; background: rgba(255, 255, 255, 0.12); }
+.ct-rail.is-light:hover, .ct-rail.is-light.is-drag { background: rgba(18, 17, 16, 0.1); }
+.ct-rail:hover .ct-rail-thumb { background: #2f95ff; box-shadow: 0 0 14px rgba(10, 132, 255, 0.55); }
+.ct-rail.is-drag .ct-rail-thumb { background: #3d9dff; cursor: grabbing; box-shadow: 0 0 18px rgba(10, 132, 255, 0.7); }
+@media (pointer: coarse) { .ct-rail { width: 3px; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .ct-rail, .ct-rail-thumb { transition: none; } }
+
+
+/* phones: no breadcrumb path on any page (it sat on top of the content in every section) */
+@media (max-width: 767px) {
+  .ct-crumbs {
+    display: none !important;
+  }
+}
+
+/* inside an open services folder the strip scrolls sideways only, so no vertical scroll bar */
+html.ct-folder-open .ct-rail {
+  display: none !important;
+}

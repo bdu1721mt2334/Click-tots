@@ -1,0 +1,87 @@
+/* Purpose: Inner-page background (PageBackground.jsx) – spotlight, two slow drifting glows, blueprint grid.
+   Paints the page colour itself, so the page container can stay transparent. */
+
+.pg-bg {
+  --pg-bg: #07080c;
+  --pg-fg-rgb: 255, 255, 255;
+  --pg-glow-rgb: 125, 145, 205;
+  --pg-glow-a: 0.14;
+  --pg-blob-a: #4b5b8c;
+  --pg-blob-b: #2c6f73;
+  --pg-blob-opacity: 0.2;
+  --pg-grid-a: 0.05;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--pg-bg);
+  transition: background-color 0.5s ease;
+}
+
+.pg-bg[data-theme="light"] {
+  --pg-bg: #f5f2ea;
+  --pg-fg-rgb: 20, 22, 27;
+  --pg-glow-rgb: 255, 255, 255;
+  --pg-glow-a: 0.9;
+  --pg-blob-a: #cdd6f2;
+  --pg-blob-b: #cfe5df;
+  --pg-blob-opacity: 0.6;
+  --pg-grid-a: 0.06;
+}
+
+.pg-spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(var(--pg-glow-rgb), var(--pg-glow-a)) 0%, transparent 70%);
+}
+
+.pg-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: var(--pg-blob-opacity);
+  transition: background-color 1.2s ease;
+  will-change: transform;
+}
+.pg-blob--a {
+  width: 52vmax;
+  height: 52vmax;
+  left: -18vmax;
+  top: -24vmax;
+  background-color: var(--pg-blob-a);
+  animation: pg-drift-a 60s ease-in-out infinite alternate;
+}
+.pg-blob--b {
+  width: 46vmax;
+  height: 46vmax;
+  right: -22vmax;
+  top: 34vh;
+  background-color: var(--pg-blob-b);
+  animation: pg-drift-b 72s ease-in-out infinite alternate;
+}
+
+@keyframes pg-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
+}
+@keyframes pg-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-8vw, -5vh, 0) scale(1.06); }
+}
+
+.pg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--pg-fg-rgb), var(--pg-grid-a)) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--pg-fg-rgb), var(--pg-grid-a)) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-blob { animation: none; }
+}

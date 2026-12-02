@@ -1,0 +1,63 @@
+.ct-totop {
+  position: fixed;
+  right: max(16px, calc(var(--ct-sbw, 0px) + 16px));
+  bottom: 20px;
+  z-index: 9300;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #0a84ff;
+  background: rgba(8, 14, 28, 0.82);
+  box-shadow: 0 10px 26px -10px rgba(10, 132, 255, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+}
+.ct-totop.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ct-totop.is-on:hover {
+  background: #0a84ff;
+  color: #fff;
+}
+.ct-totop.is-on:hover .ct-totop-bar { stroke: #fff; }
+.ct-totop:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+.ct-totop-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ct-totop-track,
+.ct-totop-bar {
+  fill: none;
+  stroke-width: 3;
+}
+.ct-totop-track { stroke: rgba(255, 255, 255, 0.16); }
+.ct-totop-bar { stroke: #0a84ff; stroke-linecap: round; transition: stroke 0.2s; }
+.ct-totop-arrow { position: relative; }
+
+/* day mode */
+html[data-site-theme="light"] .ct-totop {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 26px -12px rgba(10, 60, 140, 0.4), 0 0 0 1px rgba(10, 20, 40, 0.08);
+}
+html[data-site-theme="light"] .ct-totop-track { stroke: rgba(10, 20, 40, 0.12); }
+
+@media (max-width: 639px) {
+  .ct-totop { width: 42px; height: 42px; right: 12px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-totop { transition: opacity 0.2s; transform: none; }
+}

@@ -1,0 +1,136 @@
+/* Purpose: Smoothness rules for phones and low-power laptops. Loaded last, so it wins over every page stylesheet.
+   <html data-perf="low|mid|high"> is set by src/lib/perf.js; <html data-touch="1"> on touch devices.
+   Rule of thumb: everything that moves is transform / opacity only; blur, backdrop blur and infinite
+   decorative loops are dropped where they cost frames. */
+
+/* ── all devices: keep big animated layers on the compositor, skip work for what is off screen ── */
+.sh-glow i,
+.shc-orb,
+.shc-sweep {
+  contain: paint;
+  backface-visibility: hidden;
+}
+
+/* ── low-end devices: no backdrop blur anywhere (it re-blurs everything behind it every frame) ── */
+html[data-perf="low"] *,
+html[data-perf="low"] *::before,
+html[data-perf="low"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-perf="low"] .ct-fade,
+html[data-perf="low"] .ct-fade.ct-in {
+  filter: none !important;
+}
+
+/* ── phones, tablets and low-end laptops: frozen ambient decoration (service pages / services folders) ── */
+html[data-perf="low"] .sh-glow i,
+html[data-perf="low"] .shc-orb,
+html[data-perf="low"] .shc-sweep,
+html[data-touch] .sh-glow i,
+html[data-touch] .shc-orb,
+html[data-touch] .shc-sweep {
+  animation: none !important;
+}
+html[data-perf="low"] .shc-sweep,
+html[data-touch] .shc-sweep {
+  display: none;
+}
+html[data-perf="low"] .lp-panel,
+html[data-perf="low"] .lp-chip,
+html[data-touch] .lp-panel,
+html[data-touch] .lp-chip,
+html[data-perf="low"] .rk-air,
+html[data-touch] .rk-air {
+  animation: none !important;
+}
+
+/* frosted panels over the moving 3D scene: solid fallbacks so text stays readable without the blur */
+html[data-perf="low"] .rk-intro,
+html[data-touch] .rk-intro {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.62);
+}
+html[data-perf="low"] .rk-card,
+html[data-perf="low"] .rk-result,
+html[data-perf="low"] .lp-photo,
+html[data-perf="low"] .lp-panel,
+html[data-perf="low"] .lp-chip,
+html[data-touch] .lp-panel,
+html[data-touch] .lp-chip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-perf="low"] .rk-card,
+html[data-perf="low"] .rk-result,
+html[data-perf="low"] .lp-photo {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(8, 12, 20, 0.78);
+}
+
+/* entrance animations of the services page: fade + slide only, no blur filter (blur is repainted every frame) */
+@keyframes sh-fade-up-lite {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sh-pop-lite {
+  from { opacity: 0; scale: 0.7; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes sh-from-tl-lite {
+  from { opacity: 0; translate: -30px -24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sh-from-l-lite {
+  from { opacity: 0; translate: -28px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+html[data-perf="low"] .sh-h1 .sh-l1,
+html[data-perf="low"] .sh-h1 .sh-l2,
+html[data-perf="low"] .sh-lead,
+html[data-perf="low"] .sh-ctas,
+html[data-touch] .sh-h1 .sh-l1,
+html[data-touch] .sh-h1 .sh-l2,
+html[data-touch] .sh-lead,
+html[data-touch] .sh-ctas {
+  animation-name: sh-fade-up-lite;
+}
+html[data-perf="low"] .sh-mark,
+html[data-perf="low"] .sh-timer,
+html[data-perf="low"] .sh-note-wrap > .sh-check,
+html[data-touch] .sh-mark,
+html[data-touch] .sh-timer,
+html[data-touch] .sh-note-wrap > .sh-check {
+  animation-name: sh-pop-lite;
+}
+html[data-perf="low"] .sh-note-wrap > *:not(.sh-check),
+html[data-touch] .sh-note-wrap > *:not(.sh-check) {
+  animation-name: sh-from-tl-lite;
+}
+html[data-perf="low"] .sh-chip-a,
+html[data-touch] .sh-chip-a {
+  animation-name: sh-from-l-lite;
+}
+
+/* touch devices: the folders and glass chips move every frame, so a live backdrop blur behind them is the
+   most expensive thing on the services pages. Their own translucent backgrounds keep the look. */
+html[data-touch] .sh-glass,
+html[data-touch] .shf-front,
+html[data-touch] .sh-cue,
+html[data-touch] .shf-lock,
+html[data-touch] .hi-tag,
+html[data-touch] .hi-seal-ring,
+html[data-touch] .hi-rocket,
+html[data-touch] .rk-cue-body {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-glow i,
+  .shc-orb,
+  .shc-sweep {
+    animation: none !important;
+  }
+}

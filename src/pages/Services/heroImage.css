@@ -1,0 +1,361 @@
+/* Hero picture extras on a service page (HeroImage.jsx): glass tag, spinning text seal, launch rocket. */
+.hi-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 10px;
+  border-radius: 99px;
+  background: rgba(10, 14, 17, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hi-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.hi-tag b {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.hi-seal {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+}
+.hi-seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(10, 14, 17, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: hi-spin 18s linear infinite;
+}
+.hi-seal-ring text {
+  fill: #fff;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+}
+.hi-seal-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #10291a;
+  box-shadow: 0 0 24px var(--c);
+}
+@keyframes hi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* the small rocket the scroll story takes off from */
+.hi-rocket {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 5px;
+  border-radius: 99px;
+  background: rgba(10, 14, 17, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hi-rocket-ship {
+  display: block;
+  width: 15px;
+  height: 40px;
+  margin: 0 4px 0 6px;
+  filter: drop-shadow(0 0 6px var(--c));
+  animation: hi-bob 2.4s ease-in-out infinite;
+}
+.hi-rocket-ship .rk-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes hi-bob {
+  50% {
+    translate: 0 -3px;
+  }
+}
+@media (max-width: 640px) {
+  .hi-seal {
+    width: 90px;
+    height: 90px;
+  }
+  .hi-rocket > span:last-child {
+    display: none;
+  }
+  .hi-rocket {
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hi-seal-ring,
+  .hi-rocket-ship {
+    animation: none;
+  }
+}
+
+/* ── "scroll to launch" prompt at the bottom of the service hero ── */
+.rk-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 3vh, 28px);
+  z-index: 3;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.rk-cue-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 99px;
+  color: #1a1d1f;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.35), 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: rk-cue-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.6s both;
+}
+.rk-cue-mouse {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 25px;
+  border-radius: 9px;
+  border: 2px solid #1a1d1f;
+}
+.rk-cue-mouse i {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 3px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--c);
+  animation: rk-cue-wheel 1.6s ease-in-out infinite;
+}
+.rk-cue-t {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rk-cue-t small {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: rgba(26, 29, 31, 0.6);
+}
+.rk-cue-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rk-cue-arrows b {
+  width: 7px;
+  height: 7px;
+  margin-top: -2px;
+  border-right: 2px solid var(--c);
+  border-bottom: 2px solid var(--c);
+  transform: rotate(45deg);
+  animation: rk-cue-arrow 1.6s ease-in-out infinite;
+}
+.rk-cue-arrows b:nth-child(2) {
+  animation-delay: 0.2s;
+}
+@keyframes rk-cue-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rk-cue-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(11px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@keyframes rk-cue-arrow {
+  0%,
+  100% {
+    opacity: 0.25;
+    translate: 0 -2px;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 3px;
+  }
+}
+/* the rocket pill in the picture pulses so it reads as "this is what launches" */
+.hi-rocket {
+  animation: hi-pulse 2.2s ease-in-out infinite 2s;
+}
+@keyframes hi-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 35%, transparent);
+  }
+}
+@media (max-width: 640px) {
+  /* phones: a small, quiet pill instead of a full-width bar */
+  .rk-cue {
+    bottom: 14px;
+  }
+  .rk-cue-body {
+    gap: 7px;
+    padding: 5px 11px 5px 7px;
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35), 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent);
+  }
+  .rk-cue-mouse {
+    width: 14px;
+    height: 21px;
+    border-width: 1.5px;
+    border-radius: 8px;
+  }
+  .rk-cue-mouse i {
+    top: 4px;
+    width: 2px;
+    height: 4px;
+    margin-left: -1px;
+  }
+  .rk-cue-t {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .rk-cue-t small {
+    display: none;
+  }
+  .rk-cue-arrows b {
+    width: 6px;
+    height: 6px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-cue-body,
+  .rk-cue-mouse i,
+  .rk-cue-arrows b,
+  .hi-rocket {
+    animation: none;
+  }
+}
+
+html[data-site-theme="dark"] .rk-cue-body {
+  color: #f5f7fa;
+  background: rgba(11, 16, 28, 0.78);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.75), 0 0 0 4px color-mix(in srgb, var(--c) 24%, transparent);
+}
+html[data-site-theme="dark"] .rk-cue-mouse {
+  border-color: rgba(245, 247, 250, 0.85);
+}
+html[data-site-theme="dark"] .rk-cue-t small {
+  color: rgba(245, 247, 250, 0.65);
+}
+/* phones: no spinning seal on the picture, a normal-size tag that stays on one line, a smaller scroll cue */
+@media (max-width: 640px) {
+  .hi-seal {
+    display: none;
+  }
+  .hi-tag {
+    left: 10px;
+    top: 10px;
+    max-width: calc(100% - 20px);
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .hi-tag span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hi-tag i {
+    flex: none;
+    width: 6px;
+    height: 6px;
+  }
+  .rk-cue {
+    bottom: 10px;
+  }
+  .rk-cue-body {
+    gap: 5px;
+    padding: 4px 9px 4px 6px;
+  }
+  .rk-cue-mouse {
+    width: 10px;
+    height: 15px;
+    border-radius: 6px;
+  }
+  .rk-cue-mouse i {
+    top: 3px;
+    height: 3px;
+  }
+  .rk-cue-t {
+    font-size: 7.5px;
+    letter-spacing: 0.06em;
+  }
+  .rk-cue-arrows b {
+    width: 5px;
+    height: 5px;
+  }
+}
